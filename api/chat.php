@@ -1,6 +1,12 @@
 <?php
+// Prevent any output before JSON is sent
+ob_start();
+
 session_start();
 require_once __DIR__ . '/../src/ShoppingAssistant.php';
+
+// Clear any buffered output before sending JSON header
+ob_clean();
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -20,6 +26,7 @@ $messages[] = ['role' => 'assistant', 'content' => 'A processar...'];
 $_SESSION['chat_messages'] = $messages;
 
 $assistant = new ShoppingAssistant();
+$result = ['debug' => null]; // Initialize $result to prevent undefined variable notices
 
 try {
     $result = $assistant->chat($messages);
@@ -64,3 +71,5 @@ try {
         'debug' => $result['debug'] ?? null,
     ], JSON_UNESCAPED_UNICODE);
 }
+
+ob_end_flush();

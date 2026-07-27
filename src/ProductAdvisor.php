@@ -7,7 +7,7 @@ final class ProductAdvisor
     private float $temperature;
 
     public function __construct(
-        string $model = 'qwen3:14B',
+        string $model = 'qwen2.5:7b',
         string $ollamaEndpoint = 'http://127.0.0.1:11434/api/generate',
         float $temperature = 0.3
     ) {
@@ -21,7 +21,7 @@ final class ProductAdvisor
         set_time_limit(1200);
 
         $productA = $this->fetchProduct($id1);
-        $productaB = $this->fetchProduct($id2);
+        $productB = $this->fetchProduct($id2);
 
         $prompt = $this->buildPrompt($productA, $productB, $userQuery);
 

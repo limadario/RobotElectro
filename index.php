@@ -50,7 +50,7 @@ if (isset($_GET['reset'])) {
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Electro Moisés Assistant</title>
+    <title>Eletromoises</title>
     <style>
         :root {
             --bg: #f7f9fb;
@@ -59,8 +59,8 @@ if (isset($_GET['reset'])) {
             --border: #e6e9ef;
             --text: #0f1724;
             --muted: #6b7280;
-            --accent: #2563eb;
-            --accent-strong: #1e40af;
+            --accent: #16a34a;
+            --accent-strong: #15803d;
             --success: #16a34a;
         }
 
@@ -72,8 +72,8 @@ if (isset($_GET['reset'])) {
             --border: #122030;
             --text: #e6eef8;
             --muted: #9aa6b2;
-            --accent: #0ea5e9;
-            --accent-strong: #0369a1;
+            --accent: #34d399;
+            --accent-strong: #10b981;
             --success: #16a34a;
         }
 
@@ -104,8 +104,14 @@ if (isset($_GET['reset'])) {
             grid-template-columns: 300px 1fr;
             gap: 24px;
             min-height: 100vh;
-            align-items: start
-        }
+                padding: 10px 14px;
+                border-radius: 18px;
+                line-height: 1.55;
+                font-size: 0.98rem;
+                letter-spacing: 0.01em;
+                display: inline-flex;
+                align-items: center;
+                justify-content: flex-start;
 
         .sidebar,
         .main-panel {
@@ -242,6 +248,39 @@ if (isset($_GET['reset'])) {
             background: rgba(37, 99, 235, 0.04)
         }
 
+        #theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            line-height: 1;
+            cursor: pointer;
+            color: var(--accent);
+            background: transparent
+        }
+
+        #theme-toggle:hover {
+            background: rgba(37, 99, 235, 0.04)
+        }
+
+        .theme-toggle-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.1rem;
+            height: 1.1rem;
+            color: inherit
+        }
+
+        .theme-toggle-icon svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            color: inherit;
+            stroke: currentColor;
+            fill: none
+        }
+
         .hero {
             display: flex;
             justify-content: space-between;
@@ -294,8 +333,39 @@ if (isset($_GET['reset'])) {
         }
 
         .avatar.assistant {
-            background: var(--panel)
+            background: linear-gradient(180deg, rgba(16,163,64,0.06), rgba(16,163,64,0.03));
+            color: var(--accent);
         }
+
+        .avatar.assistant svg .eye { transform-origin: center; transition: transform 120ms ease-in-out; }
+        @keyframes blink {
+            0%, 68%, 100% { transform: scaleY(1); }
+            70%, 72% { transform: scaleY(0.12); }
+        }
+        .avatar.assistant.blinking svg .eye { animation: blink 0.22s linear 1; }
+        @media (prefers-reduced-motion: reduce) { .avatar.assistant.blinking svg .eye { animation: none; } }
+
+        body.dark .avatar.assistant {
+            background: linear-gradient(180deg, rgba(16,163,64,0.12), rgba(16,163,64,0.06));
+            color: var(--accent-strong);
+        }
+
+        /* Hover micro-interaction for assistant avatar */
+        .avatar.assistant {
+            transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+        .avatar.assistant:hover {
+            transform: translateY(-2px) scale(1.06);
+            box-shadow: 0 8px 20px rgba(16,163,64,0.12);
+        }
+
+        /* Entrance animation for message rows */
+        .message-row.enter { animation: msg-enter 260ms cubic-bezier(.2,.9,.2,1) both; }
+        @keyframes msg-enter {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (prefers-reduced-motion: reduce) { .message-row.enter { animation: none; } }
 
         .avatar.user {
             background: var(--accent);
@@ -304,10 +374,15 @@ if (isset($_GET['reset'])) {
 
         .bubble {
             max-width: 68ch;
-            padding: 12px 14px;
-            border-radius: 10px;
+            padding: 10px 14px;
+            border-radius: 18px;
             white-space: pre-wrap;
-            font-size: 0.98rem
+            font-size: 0.98rem;
+            line-height: 1.55;
+            letter-spacing: 0.01em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-start;
         }
 
         .bubble.assistant {
@@ -434,8 +509,8 @@ if (isset($_GET['reset'])) {
                     </svg>
                 </div>
                 <div>
-                    <h2>Dev Shopping</h2>
-                    <p>Compare and pick smarter</p>
+                    <h2>Eletromoises</h2>
+                    <p class="muted">Dúvidas e recomendações</p>
                 </div>
             </div>
             <div class="status-pill"><span class="status-dot"></span>Ollama pronto</div>
@@ -468,11 +543,17 @@ if (isset($_GET['reset'])) {
             <div class="header">
                 <div>
                     <p class="eyebrow">AI assistant</p>
-                    <h1>Electro Moisés Assistant</h1>
-                    <p class="muted">Um chatbot rápido para comparar produtos tecnológicos e recomendar a melhor escolha.</p>
+                    <h1>Eletromoises</h1>
+                    <p class="muted">Dúvidas e recomendações</p>
                 </div>
                 <div class="header-actions">
-                    <button id="theme-toggle" class="link" type="button" aria-pressed="false" title="Alternar tema">🌙</button>
+                    <button id="theme-toggle" class="link" type="button" aria-pressed="false" title="Alternar tema" aria-label="Alternar tema">
+                        <span class="theme-toggle-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+                            </svg>
+                        </span>
+                    </button>
                     <a class="link" href="?reset=1">Limpar conversa</a>
                 </div>
             </div>
@@ -494,20 +575,28 @@ if (isset($_GET['reset'])) {
                 <?php if (empty($messages)): ?>
                     <div class="message-row assistant">
                         <div class="avatar assistant" aria-label="Assistente">
-                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <path d="M4 4h16v10H7.5L4 18.5V4Z" fill="currentColor" />
-                            </svg>
-                        </div>
-                        <div class="bubble assistant">Olá! Em que posso ajudar ?</div>
-                    </div>
-                <?php endif; ?>
+                                <svg viewBox="0 0 24 24" aria-hidden="true" role="img">
+                                    <rect x="5.5" y="4.5" width="13" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                                    <circle class="eye" cx="9" cy="9" r="0.9" fill="currentColor" />
+                                    <circle class="eye" cx="15" cy="9" r="0.9" fill="currentColor" />
+                                    <path d="M8.8 15h6.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                                    <rect x="10.4" y="1.8" width="3.2" height="1.6" rx="0.6" fill="currentColor" />
+                                </svg>
+                            </div>
+                                <div class="bubble assistant">Olá! Em que posso ajudar?</div>
+                            </div>
+                        <?php endif; ?>
 
                 <?php foreach ($messages as $message): ?>
                     <div class="message-row <?= $message['role'] === 'user' ? 'user' : 'assistant' ?>">
                         <?php if ($message['role'] === 'assistant'): ?>
                             <div class="avatar assistant" aria-label="Assistente">
-                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                    <path d="M4 4h16v10H7.5L4 18.5V4Z" fill="currentColor" />
+                                <svg viewBox="0 0 24 24" aria-hidden="true" role="img">
+                                    <rect x="5.5" y="4.5" width="13" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                                    <circle class="eye" cx="9" cy="9" r="0.9" fill="currentColor" />
+                                    <circle class="eye" cx="15" cy="9" r="0.9" fill="currentColor" />
+                                    <path d="M8.8 15h6.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                                    <rect x="10.4" y="1.8" width="3.2" height="1.6" rx="0.6" fill="currentColor" />
                                 </svg>
                             </div>
                             <div class="bubble assistant">
@@ -558,13 +647,19 @@ if (isset($_GET['reset'])) {
         // Theme toggle: persist choice in localStorage
         (function(){
             const btn = document.getElementById('theme-toggle');
+            const icon = btn ? btn.querySelector('.theme-toggle-icon') : null;
+            const moonIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" /></svg>';
+            const sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5" /><path d="M12 2.5v2.25M12 19.25v2.25M4.75 4.75l1.6 1.6M17.65 17.65l1.6 1.6M2.5 12h2.25M19.25 12h2.25M4.75 19.25l1.6-1.6M17.65 6.35l1.6-1.6" /></svg>';
+
             function applyTheme(theme){
                 if(theme === 'dark'){
                     document.body.classList.add('dark');
-                    if(btn) { btn.textContent = '☀️'; btn.setAttribute('aria-pressed','true'); }
+                    if(icon) { icon.innerHTML = sunIcon; }
+                    if(btn) { btn.setAttribute('aria-pressed','true'); }
                 } else {
                     document.body.classList.remove('dark');
-                    if(btn) { btn.textContent = '🌙'; btn.setAttribute('aria-pressed','false'); }
+                    if(icon) { icon.innerHTML = moonIcon; }
+                    if(btn) { btn.setAttribute('aria-pressed','false'); }
                 }
                 try{ localStorage.setItem('theme', theme); }catch(e){/* ignore */}
             }
@@ -587,16 +682,29 @@ if (isset($_GET['reset'])) {
             const chat = document.getElementById('chat');
             if (!chat) return;
             chat.innerHTML = '';
+
+            const robotSvg = `
+                <svg viewBox="0 0 24 24" aria-hidden="true" role="img">
+                    <rect x="5.5" y="4.5" width="13" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                    <circle class="eye" cx="9" cy="9" r="0.9" fill="currentColor" />
+                    <circle class="eye" cx="15" cy="9" r="0.9" fill="currentColor" />
+                    <path d="M8.8 15h6.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                    <rect x="10.4" y="1.8" width="3.2" height="1.6" rx="0.6" fill="currentColor" />
+                </svg>`;
+
+            const userSvg = `
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-3.3 0-6 1.7-6 4v1h12v-1c0-2.3-2.7-4-6-4Z" fill="currentColor" />
+                </svg>`;
+
             if (!messages || messages.length === 0) {
                 chat.innerHTML = `
                     <div class="message-row assistant">
-                        <div class="avatar assistant" aria-label="Assistente">
-                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <path d="M4 4h16v10H7.5L4 18.5V4Z" fill="currentColor" />
-                            </svg>
-                        </div>
-                        <div class="bubble assistant">Olá! Em que posso ajudar ?</div>
+                        <div class="avatar assistant" aria-label="Assistente">${robotSvg}</div>
+                        <div class="bubble assistant">Olá! Em que posso ajudar?</div>
                     </div>`;
+                const first = chat.querySelector('.message-row');
+                if (first) { first.classList.add('enter'); setTimeout(() => first.classList.remove('enter'), 420); }
                 return;
             }
 
@@ -604,28 +712,33 @@ if (isset($_GET['reset'])) {
                 if (m.role === 'assistant') {
                     chat.insertAdjacentHTML('beforeend', `
                         <div class="message-row assistant">
-                            <div class="avatar assistant" aria-label="Assistente">
-                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                    <path d="M4 4h16v10H7.5L4 18.5V4Z" fill="currentColor" />
-                                </svg>
-                            </div>
+                            <div class="avatar assistant" aria-label="Assistente">${robotSvg}</div>
                             <div class="bubble assistant">${escapeHtml(m.content)}</div>
                         </div>
                     `);
+                    { const added = chat.lastElementChild; if (added) { added.classList.add('enter'); setTimeout(()=> added.classList.remove('enter'), 420); } }
                 } else {
                     chat.insertAdjacentHTML('beforeend', `
                         <div class="message-row user">
                             <div class="bubble user">${escapeHtml(m.content)}</div>
-                            <div class="avatar user" aria-label="Usuário">
-                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                    <path d="M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-3.3 0-6 1.7-6 4v1h12v-1c0-2.3-2.7-4-6-4Z" fill="currentColor" />
-                                </svg>
-                            </div>
+                            <div class="avatar user" aria-label="Usuário">${userSvg}</div>
                         </div>
                     `);
+                    { const added = chat.lastElementChild; if (added) { added.classList.add('enter'); setTimeout(()=> added.classList.remove('enter'), 420); } }
                 }
             });
         }
+
+        // subtle periodic blink for assistant avatars (respects reduced motion)
+        (function(){
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            setInterval(() => {
+                document.querySelectorAll('.avatar.assistant').forEach(a => {
+                    a.classList.add('blinking');
+                    setTimeout(() => a.classList.remove('blinking'), 260);
+                });
+            }, 4200 + Math.floor(Math.random() * 2500));
+        })();
 
         function escapeHtml(str) {
             if (!str) return '';
@@ -705,16 +818,22 @@ if (isset($_GET['reset'])) {
                     </div>
                 </div>
             `);
+            { const added = chat.lastElementChild; if (added) { added.classList.add('enter'); setTimeout(()=> added.classList.remove('enter'), 420); } }
             chat.insertAdjacentHTML('beforeend', `
                 <div class="message-row assistant">
                     <div class="avatar assistant" aria-label="Assistente">
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="M4 4h16v10H7.5L4 18.5V4Z" fill="currentColor" />
+                        <svg viewBox="0 0 24 24" aria-hidden="true" role="img">
+                            <rect x="5.5" y="4.5" width="13" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                            <circle class="eye" cx="9" cy="9" r="0.9" fill="currentColor" />
+                            <circle class="eye" cx="15" cy="9" r="0.9" fill="currentColor" />
+                            <path d="M8.8 15h6.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                            <rect x="10.4" y="1.8" width="3.2" height="1.6" rx="0.6" fill="currentColor" />
                         </svg>
                     </div>
                     <div class="bubble assistant">A processar...</div>
                 </div>
             `);
+            { const added = chat.lastElementChild; if (added) { added.classList.add('enter'); setTimeout(()=> added.classList.remove('enter'), 420); } }
 
             button.disabled = true;
             if (errorBox) {
